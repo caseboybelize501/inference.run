@@ -1,15 +1,120 @@
 version: '3.8'
+
 services:
+  # Main API Service
   inference-run:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: backend
     ports:
       - "8000:8000"
     volumes:
+      # Mount models directory
       - ./models:/app/models
+      # Persist memory/learning data
+      - ./data/memory:/app/.memory
+      - ./data/registry:/app/.registry
+      # Log volume
+      - ./logs:/app/logs
     environment:
-      - CUDA_VISIBLE_DEVICES=all
+      - CUDA_VISIBLE_DEVICES=0
+      - PYTHONPATH=/app
+      - LOG_LEVEL=info
     deploy:
       resources:
         reservations:
           devices:
-            - capabilities: [gpu]
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped
+    networks:
+      - inference-network
+
+  # Frontend Service (optional - for separate frontend deployment)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"
+    depends_on:
+      - inference-run
+    networks:
+      - inference-network
+    profiles:
+      - with-frontend
+
+  # Redis for caching and job queue (optional)
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    networks:
+      - inference-network
+    profiles:
+      - full-stack
+
+  # PostgreSQL for persistent storage (optional)
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: inference_jarvis
+      POSTGRES_USER: jarvis
+      POSTGRES_PASSWORD: jarvis_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - inference-network
+    profiles:
+      - full-stack
+
+  # ChromaDB for vector storage (optional)
+  chromadb:
+    image: chromadb/chroma:latest
+    ports:
+      - "8001:8000"
+    volumes:
+      - chroma_data:/chroma/chroma
+    networks:
+      - inference-network
+    profiles:
+      - full-stack
+
+  # Neo4j for model graph (optional)
+  neo4j:
+    image: neo4j:5-community
+    environment:
+      NEO4J_AUTH: neo4j/jarvis_password
+      NEO4J_PLUGINS: '["apoc"]'
+    ports:
+      - "7474:7474"  # HTTP
+      - "7687:7687"  # Bolt
+    volumes:
+      - neo4j_data:/data
+    networks:
+      - inference-network
+    profiles:
+      - full-stack
+
+networks:
+  inference-network:
+    driver: bridge
+
+volumes:
+  redis_data:
+  postgres_data:
+  chroma_data:
+  neo4j_data:

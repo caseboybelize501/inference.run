@@ -1,10 +1,7 @@
-class NsightRunner:
-    def __init__(self, config):
-        self.config = config
+"""
+NsightRunner Module.
+Re-exports NsightRunner from benchmark_harness for module compatibility.
+"""
+from src.bench.benchmark_harness import NsightRunner
 
-    def run(self):
-        # Placeholder for nsight-compute runner logic
-        return {
-            "status": "success",
-            "output": "default_output"
-        }
+__all__ = ["NsightRunner"]

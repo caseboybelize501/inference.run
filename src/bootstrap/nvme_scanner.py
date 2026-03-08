@@ -6,11 +6,11 @@ import subprocess
 import json
 import os
 import tempfile
-from typing import Optional, List
+from typing import Optional, List, Dict, Any
 from src.models import NVMeInfo
 
 
-def _parse_nvme_list(output: str) -> List[Dict[str, any]]:
+def _parse_nvme_list(output: str) -> List[Dict[str, Any]]:
     """Parse 'nvme list' command output."""
     devices = []
     lines = output.strip().split('\n')

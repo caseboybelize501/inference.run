@@ -1,10 +1,7 @@
-class XformersProbe:
-    def __init__(self, config):
-        self.config = config
+"""
+xformers Probe Module.
+Re-exports XformersProbe from flash_attn_probe for module compatibility.
+"""
+from src.kernel.flash_attn_probe import XformersProbe
 
-    def probe(self):
-        # Placeholder for xformers probing logic
-        return {
-            "status": "success",
-            "output": "default_output"
-        }
+__all__ = ["XformersProbe"]

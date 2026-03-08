@@ -1,10 +1,7 @@
-class PPLEvaluator:
-    def __init__(self, config):
-        self.config = config
+"""
+PPLEvaluator Module.
+Re-exports PPLEvaluator from benchmark_harness for module compatibility.
+"""
+from src.bench.benchmark_harness import PPLEvaluator
 
-    def evaluate(self):
-        # Placeholder for PPL evaluation logic
-        return {
-            "status": "success",
-            "output": "default_output"
-        }
+__all__ = ["PPLEvaluator"]

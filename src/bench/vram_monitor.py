@@ -1,10 +1,7 @@
-class VRAMMonitor:
-    def __init__(self, config):
-        self.config = config
+"""
+VRAMMonitor Module.
+Re-exports VRAMMonitor from benchmark_harness for module compatibility.
+"""
+from src.bench.benchmark_harness import VRAMMonitor
 
-    def monitor(self):
-        # Placeholder for VRAM monitoring logic
-        return {
-            "status": "success",
-            "output": "default_output"
-        }
+__all__ = ["VRAMMonitor"]

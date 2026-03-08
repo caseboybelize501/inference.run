@@ -1,10 +1,7 @@
-class ThroughputAnalyzer:
-    def __init__(self, config):
-        self.config = config
+"""
+ThroughputAnalyzer Module.
+Re-exports ThroughputAnalyzer from benchmark_harness for module compatibility.
+"""
+from src.bench.benchmark_harness import ThroughputAnalyzer
 
-    def analyze(self):
-        # Placeholder for throughput analysis logic
-        return {
-            "status": "success",
-            "output": "default_output"
-        }
+__all__ = ["ThroughputAnalyzer"]
