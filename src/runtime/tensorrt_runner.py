@@ -1,10 +1,7 @@
-class TensorRTRunner:
-    def __init__(self, config):
-        self.config = config
+"""
+TensorRT-LLM Runner Module.
+Re-exports TensorRTRunner from llamacpp_runner for module compatibility.
+"""
+from src.runtime.llamacpp_runner import TensorRTRunner
 
-    def run(self):
-        # Placeholder for TensorRT-LLM runner logic
-        return {
-            "status": "success",
-            "output": "default_output"
-        }
+__all__ = ["TensorRTRunner"]

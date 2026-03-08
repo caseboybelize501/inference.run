@@ -1,10 +1,7 @@
-class AutoAWQRunner:
-    def __init__(self, config):
-        self.config = config
+"""
+AutoAWQ Runner Module.
+Re-exports AutoAWQQuantizer from llamacpp_quantizer for module compatibility.
+"""
+from src.quant.llamacpp_quantizer import AutoAWQQuantizer
 
-    def run(self):
-        # Placeholder for AutoAWQ runner logic
-        return {
-            "status": "success",
-            "output": "default_output"
-        }
+__all__ = ["AutoAWQQuantizer"]

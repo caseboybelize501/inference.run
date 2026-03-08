@@ -1,10 +1,7 @@
-class EXL2Converter:
-    def __init__(self, config):
-        self.config = config
+"""
+EXL2 Converter Module.
+Re-exports EXL2Converter from llamacpp_quantizer for module compatibility.
+"""
+from src.quant.llamacpp_quantizer import EXL2Converter
 
-    def convert(self):
-        # Placeholder for EXL2 conversion logic
-        return {
-            "status": "success",
-            "output": "default_output"
-        }
+__all__ = ["EXL2Converter"]

@@ -1,10 +1,7 @@
-class TabbyAPIRunner:
-    def __init__(self, config):
-        self.config = config
+"""
+TabbyAPI Runner Module.
+Re-exports TabbyAPIRunner from llamacpp_runner for module compatibility.
+"""
+from src.runtime.llamacpp_runner import TabbyAPIRunner
 
-    def run(self):
-        # Placeholder for tabbyAPI runner logic
-        return {
-            "status": "success",
-            "output": "default_output"
-        }
+__all__ = ["TabbyAPIRunner"]

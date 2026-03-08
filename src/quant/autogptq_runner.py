@@ -1,10 +1,7 @@
-class AutoGPTQRunner:
-    def __init__(self, config):
-        self.config = config
+"""
+AutoGPTQ Runner Module.
+Re-exports AutoGPTQQuantizer from llamacpp_quantizer for module compatibility.
+"""
+from src.quant.llamacpp_quantizer import AutoGPTQQuantizer
 
-    def run(self):
-        # Placeholder for AutoGPTQ runner logic
-        return {
-            "status": "success",
-            "output": "default_output"
-        }
+__all__ = ["AutoGPTQQuantizer"]

@@ -1,10 +1,7 @@
-class VLLMRunner:
-    def __init__(self, config):
-        self.config = config
+"""
+vLLM Runner Module.
+Re-exports VLLMRunner from llamacpp_runner for module compatibility.
+"""
+from src.runtime.llamacpp_runner import VLLMRunner
 
-    def run(self):
-        # Placeholder for vLLM runner logic
-        return {
-            "status": "success",
-            "output": "default_output"
-        }
+__all__ = ["VLLMRunner"]

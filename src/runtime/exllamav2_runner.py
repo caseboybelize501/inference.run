@@ -1,10 +1,7 @@
-class ExLlamaV2Runner:
-    def __init__(self, config):
-        self.config = config
+"""
+ExLlamaV2 Runner Module.
+Re-exports ExLlamaV2Runner from llamacpp_runner for module compatibility.
+"""
+from src.runtime.llamacpp_runner import ExLlamaV2Runner
 
-    def run(self):
-        # Placeholder for ExLlamaV2 runner logic
-        return {
-            "status": "success",
-            "output": "default_output"
-        }
+__all__ = ["ExLlamaV2Runner"]

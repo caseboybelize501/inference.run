@@ -1,10 +1,7 @@
-class OllamaRunner:
-    def __init__(self, config):
-        self.config = config
+"""
+Ollama Runner Module.
+Re-exports OllamaRunner from llamacpp_runner for module compatibility.
+"""
+from src.runtime.llamacpp_runner import OllamaRunner
 
-    def run(self):
-        # Placeholder for ollama runner logic
-        return {
-            "status": "success",
-            "output": "default_output"
-        }
+__all__ = ["OllamaRunner"]
